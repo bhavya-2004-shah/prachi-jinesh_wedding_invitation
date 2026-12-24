@@ -20,12 +20,22 @@ To create and preview a production build:
 WHERE TO EDIT CONTENT
 ---------------------
 src/data/invitation.ts contains the invitation copy, couple names, dates,
-venues, map addresses, hosts, gallery photos, and event list.
+venues, hosts, gallery photos, and event list.
 Editable invitation copy is kept alongside those values in the same file.
 
-Events are objects in one array. Each event supplies its image key, title,
-date, time, venue, optional note, and map key. EventCard renders every event,
+Venues are defined once in `venues`: a name, a short address line, and the
+exact Google Maps share link used by every "View on Map" button. Event cards,
+the invitation card and the closing section all read from it.
+
+`days` holds the Day One / Day Two dividers and the short date shown on each
+card. Events are objects in one array. Each event supplies its day, image key,
+title, time, venue key, and an optional note. EventCard renders every event,
 so adding, removing, or reordering entries does not require changing JSX.
+
+Auto-scroll slows down on anything marked `data-dwell` (cards, headings,
+the countdown) and speeds up in between. Tune CRUISE_SPEED and DWELL_SPEED
+in src/hooks/useAutoScroll.ts. It stays off for guests who have reduced
+motion turned on.
 
 The visual sections are in src/components. Reusable building blocks include
 EventCard, Event artwork, ornament SVGs, and animation components.

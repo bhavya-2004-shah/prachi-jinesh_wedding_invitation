@@ -58,31 +58,47 @@ export function PetalField({
   );
 }
 
+/** A glowing paper sky lantern: rounded crown, tapering to a lit opening. */
 export function LanternIcon() {
   return (
-    <svg viewBox="0 0 46 62" aria-hidden="true">
-      <path d="M9 5h28l6 34c0 6-9 10-20 10S3 45 3 39Z" fill="#ffb24d" />
-      <path d="M9 5h28l3 16H6Z" fill="#ffd98a" />
-      <path d="m15 5-3 42M31 5l3 42M23 5v44" stroke="#e7782d" strokeWidth=".9" fill="none" />
-      <ellipse cx="23" cy="43" rx="9" ry="4" fill="#fff3c4" />
-      <path d="M19 51h8l-1 6h-6z" fill="#8c5a1e" />
+    <svg viewBox="0 0 40 50" aria-hidden="true">
+      <defs>
+        <radialGradient id="lantern-glow" cx=".5" cy=".86" r=".95">
+          <stop offset="0" stopColor="#fffbe0" />
+          <stop offset=".3" stopColor="#ffe08e" />
+          <stop offset=".7" stopColor="#f8ad55" />
+          <stop offset="1" stopColor="#e9853a" />
+        </radialGradient>
+      </defs>
+      <path d="M4 16C4 4 36 4 36 16L31 43Q20 48 9 43Z" fill="url(#lantern-glow)" />
+      <path d="M12 7c-2 10-2 24 1 37M28 7c2 10 2 24-1 37" stroke="#f3a04e" strokeWidth=".5" fill="none" opacity=".45" />
+      <ellipse cx="20" cy="43.5" rx="10.5" ry="2.6" fill="#fff0b8" />
+      <ellipse cx="20" cy="44" rx="3.5" ry="1.4" fill="#fffdf0" />
     </svg>
   );
 }
 
-export function LanternField({ count }: { count: number }) {
+export function LanternField({
+  count,
+  minSize = 20,
+  maxSize = 42,
+}: {
+  count: number;
+  minSize?: number;
+  maxSize?: number;
+}) {
   const lanterns = useMemo(
     () =>
       Array.from({ length: count }, (_, index) => ({
         key: index,
         left: `${randomBetween(4, 90)}%`,
-        width: `${randomBetween(11, 20)}px`,
+        width: `${randomBetween(minSize, maxSize)}px`,
         duration: `${randomBetween(16, 28)}s`,
         delay: `${-randomBetween(0, 26)}s`,
         dx: `${randomBetween(-30, 30)}px`,
         up: `${-randomBetween(55, 95)}vh`,
       })),
-    [count],
+    [count, minSize, maxSize],
   );
 
   return (
@@ -108,28 +124,33 @@ export function LanternField({ count }: { count: number }) {
   );
 }
 
+/** Gold scrollwork with a small pink lotus at its heart. */
 export function Flourish() {
-  return (
-    <svg className="flourish" viewBox="0 0 120 16" aria-hidden="true">
-      <g fill="none" stroke="#b8914a" strokeWidth="1.1" strokeLinecap="round">
-        <path d="M52 8H8M68 8h44" />
-        <path d="M40 8c-4-5-10-5-12 0 2 5 8 5 12 0zM24 8c-3-4-8-4-10 0 2 4 7 4 10 0zM80 8c4-5 10-5 12 0-2 5-8 5-12 0zM96 8c3-4 8-4 10 0-2 4-7 4-10 0z" />
-      </g>
-      <path d="m60 2 5 6-5 6-5-6z" fill="#b8914a" />
-      <circle cx="48" cy="8" r="1.6" fill="#c2566e" />
-      <circle cx="72" cy="8" r="1.6" fill="#c2566e" />
-    </svg>
+  const half = (
+    <g fill="none" stroke="url(#flourish-gold)" strokeWidth="1.3" strokeLinecap="round">
+      <path d="M92 15C80 15 72 9 62 9S46 17 38 17 24 11 16 13C10 15 8 21 13 22s7-5 3-7" />
+      <path d="M62 9c-4-6-12-6-14-1 3 4 9 3 11-1M38 17c-3 4-1 8 3 8 2-3 0-6-3-8M84 15c-2-4-6-5-9-3M24 13c-4-3-9-2-10 1" />
+      <path d="M92 15C82 20 72 22 62 20" strokeWidth=".8" />
+    </g>
   );
-}
-
-export function Lotus() {
   return (
-    <svg className="lotus" viewBox="0 0 30 20" aria-hidden="true">
-      <g fill="#f0b3b8" stroke="#c9806e" strokeWidth=".7">
-        <path d="M15 17C7 15 3 11 2 7c5 0 9 3 13 10zM15 17c8-2 12-6 13-10-5 0-9 3-13 10z" />
-        <path d="M15 17C10 13 9 8 10 3c4 3 6 8 5 14zM15 17c5-4 6-9 5-14-4 3-6 8-5 14z" />
-        <path d="M15 17c-3-5-3-11 0-16 3 5 3 11 0 16z" fill="#f7cdd0" />
+    <svg className="flourish" viewBox="0 0 220 30" aria-hidden="true">
+      <defs>
+        <linearGradient id="flourish-gold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#b8914a" />
+          <stop offset=".5" stopColor="#e9cd84" />
+          <stop offset="1" stopColor="#a47a2f" />
+        </linearGradient>
+      </defs>
+      {half}
+      <g transform="translate(220 0) scale(-1 1)">{half}</g>
+      <g transform="translate(110 16)">
+        <path d="M0 6C-6 4-9 0-9-4c4 0 7 3 9 10zM0 6c6-2 9-6 9-10-4 0-7 3-9 10z" fill="#f2b0a6" stroke="#c9806e" strokeWidth=".5" />
+        <path d="M0 6c-3-4-3-9 0-13 3 4 3 9 0 13z" fill="#f7c9bd" stroke="#c9806e" strokeWidth=".5" />
+        <path d="M-8 7h16" stroke="#8fa07a" strokeWidth="1.2" strokeLinecap="round" />
       </g>
+      <circle cx="6" cy="15" r="1.4" fill="#c9a24b" />
+      <circle cx="214" cy="15" r="1.4" fill="#c9a24b" />
     </svg>
   );
 }
@@ -157,17 +178,6 @@ export function Chatri({
           </g>
         );
       })}
-    </svg>
-  );
-}
-
-export function GaneshSymbol() {
-  return (
-    <svg className="ganesh" viewBox="0 0 40 40" fill="none" stroke="#b8914a" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m20 5 3 4h-6zM13 13c0-3 3-5 7-5s7 2 7 5" />
-      <path d="M13 13c-5 0-8 3-8 7s3 6 6 6M27 13c5 0 8 3 8 7s-3 6-6 6" />
-      <path d="M12 15c0 6 2 10 8 10s8-4 8-10M20 20v8c0 3-2 5-5 5 2 2 6 2 8-1" />
-      <path d="M16 17h.1M24 17h.1" />
     </svg>
   );
 }
@@ -329,7 +339,7 @@ export function Skyline() {
 export function CountdownCellDecoration() {
   return (
     <svg viewBox="0 0 80 126" aria-hidden="true">
-      <path d="M40 0v10M40 8c6 8 17 8 21 17 11 4 13 17 13 30s-2 26-13 31c-6 5-15 7-21 15-6-8-15-10-21-15C8 81 6 68 6 55s2-26 13-30c4-9 15-9 21-17z" fill="#1f4f4c" />
+      <path d="M40 0v10M40 8c6 8 17 8 21 17 11 4 13 17 13 30s-2 26-13 31c-6 5-15 7-21 15-6-8-15-10-21-15C8 81 6 68 6 55s2-26 13-30c4-9 15-9 21-17z" fill="#c98772" />
       <path d="M40 13c5 7 15 7 18 15 10 4 12 15 12 27s-2 23-12 28c-5 4-13 6-18 13-5-7-13-9-18-13-10-5-12-16-12-28s2-23 12-27c3-8 13-8 18-15z" fill="#fbf1dc" stroke="#c9a24b" strokeWidth="1.6" />
       <path d="M40 101v9" stroke="#b8914a" strokeWidth="1.2" />
       <circle cx="40" cy="113" r="3" fill="#c98772" />

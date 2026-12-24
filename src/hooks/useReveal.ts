@@ -11,7 +11,7 @@ export function useReveal(
     if (!container) return;
 
     const elements = container.querySelectorAll<HTMLElement>(
-      ".rv:not(.in), .event:not(.in)",
+      ".rv:not(.in)",
     );
 
     if (!("IntersectionObserver" in window)) {

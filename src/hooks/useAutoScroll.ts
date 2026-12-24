@@ -1,23 +1,66 @@
 import { useEffect } from "react";
 
-const SCROLL_SPEED = 18;
-const RESUME_DELAY = 2000;
+/** Speed through empty space between moments, in pixels per second. */
+const CRUISE_SPEED = 84;
+/** Speed while a card or heading sits in the middle of the screen. */
+const DWELL_SPEED = 34;
+/** How quickly the speed eases between the two (per second). */
+const EASING = 2.2;
+const RESUME_DELAY = 2500;
 
+const smoothstep = (value: number) => {
+  const t = Math.min(1, Math.max(0, value));
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * Scrolls the page like a slow camera move: it glides through gaps and
+ * lingers on each element marked with `data-dwell` (event cards, headings,
+ * the countdown), so every detail gets time on screen. Any touch, wheel,
+ * key or click hands control back to the guest; it resumes after a pause.
+ */
 export function useAutoScroll(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const activeInteractions = new Set<string>();
     let animationFrame = 0;
     let resumeTimer = 0;
     let previousFrameTime = 0;
     let fractionalDistance = 0;
+    let currentSpeed = 0;
+
+    const targetSpeed = () => {
+      const viewportCentre = window.innerHeight * 0.5;
+      const reach = window.innerHeight * 0.42;
+      let nearest = Infinity;
+
+      document.querySelectorAll<HTMLElement>("[data-dwell]").forEach((element) => {
+        const bounds = element.getBoundingClientRect();
+        if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+        // Distance from the screen's centre to the element; zero while the
+        // centre falls inside a short element or inside the middle of a tall one.
+        const inset = Math.max(0, (bounds.height - window.innerHeight * 0.55) / 2);
+        const top = bounds.top + inset;
+        const bottom = bounds.bottom - inset;
+        const distance =
+          viewportCentre < top ? top - viewportCentre
+          : viewportCentre > bottom ? viewportCentre - bottom
+          : 0;
+        nearest = Math.min(nearest, distance);
+      });
+
+      const openness = smoothstep(nearest / reach);
+      return DWELL_SPEED + (CRUISE_SPEED - DWELL_SPEED) * openness;
+    };
 
     const stop = () => {
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
       animationFrame = 0;
       previousFrameTime = 0;
       fractionalDistance = 0;
+      currentSpeed = 0;
     };
 
     const scroll = (now: number) => {
@@ -27,16 +70,18 @@ export function useAutoScroll(enabled: boolean) {
         return;
       }
 
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (window.scrollY >= maxScroll) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY >= maxScroll - 1) {
         stop();
         return;
       }
 
       if (previousFrameTime) {
-        fractionalDistance +=
-          (Math.min(50, now - previousFrameTime) * SCROLL_SPEED) / 1000;
+        const elapsed = Math.min(50, now - previousFrameTime) / 1000;
+        // Ease towards the target so the camera never jerks; starting from
+        // zero also gives a gentle take-off after every pause.
+        currentSpeed += (targetSpeed() - currentSpeed) * Math.min(1, elapsed * EASING);
+        fractionalDistance += currentSpeed * elapsed;
         const distance = Math.floor(fractionalDistance);
         if (distance > 0) {
           window.scrollBy(0, distance);

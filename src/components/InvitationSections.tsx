@@ -1,19 +1,23 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import type { InvitationContent, MapKey } from "../data/invitation";
+import type { InvitationContent } from "../data/invitation";
 import { useCountdown } from "../hooks/useCountdown";
 import { EventCard } from "./EventCard";
+import { OrdinalDate } from "./OrdinalDate";
 import {
-  Chatri,
-  CountdownCellDecoration,
+  Bougainvillea,
+  CountdownGarland,
+  CountdownPlaque,
+  JewelRule,
+} from "./Frames";
+import {
   Flourish,
-  GaneshSymbol,
   Jhoomar,
   LanternField,
   LanternIcon,
-  Lotus,
   PinIcon,
   Skyline,
 } from "./Decorations";
+import { Jhumar, LotusEmblem, MughalArch, NestBranch, SeatedGanesh } from "./InviteArt";
 
 type CustomProperties = CSSProperties & {
   [key: `--${string}`]: string | number;
@@ -24,9 +28,35 @@ interface CoupleNames {
   secondName: string;
 }
 
+/** Google Calendar entry for the wedding ceremony. */
+function calendarUrl(content: InvitationContent) {
+  const { couple, wedding, venues } = content;
+  const stamp = (value: string) =>
+    new Date(value).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const venue = venues[wedding.venue];
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `${couple.firstName} & ${couple.secondName} — Wedding`,
+    dates: `${stamp(wedding.dateTime)}/${stamp(wedding.endDateTime)}`,
+    location: `${venue.name}, ${venue.address}`,
+    details: `Hast Melap at ${wedding.time}. Map: ${venue.mapUrl}`,
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+/** A short gold thread with a knot that stitches one section into the next. */
+export function Thread({ long = false }: { long?: boolean }) {
+  return (
+    <div className={`thread${long ? " long" : ""}`} aria-hidden="true">
+      <span />
+    </div>
+  );
+}
+
 export function HeroSection({
   couple,
   dateText,
+  calendarLink,
   revealed,
   hazeOff,
   copy,
@@ -34,6 +64,7 @@ export function HeroSection({
 }: {
   couple: CoupleNames;
   dateText: string;
+  calendarLink: string;
   revealed: boolean;
   hazeOff: boolean;
   copy: InvitationContent["copy"];
@@ -43,7 +74,9 @@ export function HeroSection({
 
   return (
     <section className="hero" id="hero">
-      <LanternField count={reducedMotion ? 0 : 7} />
+      <LanternField count={reducedMotion ? 0 : 11} />
+      <Bougainvillea className="tl" />
+      <Bougainvillea className="mr" flip />
       <span className={`invocation ${revealClass}`}>{copy.invocation}</span>
       <p className={`kicker ${revealClass}`} style={{ "--rd": ".2s" } as CustomProperties}>
         {copy.heroKicker}
@@ -55,9 +88,15 @@ export function HeroSection({
       </h1>
       <div className={`rule ${revealClass}`} style={{ "--rd": ".6s" } as CustomProperties} />
       <p className={`date ${revealClass}`} style={{ "--rd": ".7s" } as CustomProperties}>
-        {dateText}
+        <span className="gold-text">{dateText}</span>
       </p>
-      <a className={`glass ${revealClass}`} style={{ "--rd": ".9s" } as CustomProperties} href="#events">
+      <a
+        className={`glass ${revealClass}`}
+        style={{ "--rd": ".9s" } as CustomProperties}
+        href={calendarLink}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {copy.saveDateLabel}
       </a>
       <div className="chev" aria-hidden="true" />
@@ -71,22 +110,24 @@ function InvitationCard({
 }: {
   content: InvitationContent;
 }) {
-  const { couple, wedding, mapAddresses } = content;
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapAddresses.trp)}`;
+  const { couple, wedding } = content;
+  const venue = content.venues[wedding.venue];
 
   return (
     <section className="invite">
-      <div className="card rv">
-        <span className="fin" aria-hidden="true" />
-        <span className="foot" aria-hidden="true" />
-        <Chatri color="#e9c9a0" className="l" />
-        <Chatri color="#f3b9b3" className="m" />
-        <Chatri color="#ef9d9d" className="r" />
-        <GaneshSymbol />
-        <p className="shloka">
-          {content.copy.invitationShloka[0]}
-          <br />
-          {content.copy.invitationShloka[1]}
+      <div className="invite-palace" aria-hidden="true" />
+      <img className="invite-peacock" src="/assets/decor_peacock.png" alt="" />
+      <div className="card rv" data-dwell>
+        <MughalArch />
+        <NestBranch />
+        {/* chains all start 153px above the apex, as in the reference */}
+        <Jhumar tone="ivory" className="l" chain={141} />
+        <Jhumar tone="pink" className="m" chain={35} />
+        <Jhumar tone="pink" className="r" chain={151} />
+        <SeatedGanesh />
+        <p className="shloka" lang="sa">
+          <span>{content.copy.invitationShloka[0]}</span>
+          <span>{content.copy.invitationShloka[1]}</span>
         </p>
         <p className="over">{content.copy.invitationBlessing}</p>
         <p className="lead">
@@ -94,25 +135,26 @@ function InvitationCard({
           <br />
           {content.copy.invitationRequest[1]}
         </p>
-        <Lotus />
+        <LotusEmblem />
         <div className="pname">{couple.firstName}</div>
         <div className="pamp">&amp;</div>
         <div className="pname second-name">{couple.secondName}</div>
-        <Lotus />
+        <LotusEmblem />
         <div className="meta">
-          <div className="d">{wedding.invitationDateText}</div>
+          <div className="d">
+            <OrdinalDate text={wedding.invitationDateText} />
+          </div>
           <div className="t">{wedding.time}</div>
           <div className="v">
-            {wedding.venue},
-            <br />
-            {wedding.venueAddress}
+            {venue.name}, {venue.address}
           </div>
-          <a className="map-link" href={mapUrl} target="_blank" rel="noopener noreferrer">
+          <a className="map-link" href={venue.mapUrl} target="_blank" rel="noopener noreferrer">
             <PinIcon />
             {content.copy.mapLinkLabel}
           </a>
         </div>
       </div>
+      <Thread long />
     </section>
   );
 }
@@ -125,8 +167,9 @@ function EventDecorations() {
         return {
           key: index,
           top: `${5 + index * 10.5}%`,
-          [side ? "right" : "left"]: `${randomBetween(2, 7)}%`,
-          width: `${randomBetween(22, 32)}px`,
+          // Hug the screen edge so the lamps never sit on a card's scroll rod.
+          [side ? "right" : "left"]: `${randomBetween(-1, 1)}%`,
+          width: `${randomBetween(18, 24)}px`,
         };
       }),
     [],
@@ -149,40 +192,57 @@ function randomBetween(min: number, max: number) {
   return min + Math.random() * (max - min);
 }
 
-function EventsSection({
-  events,
-  mapAddresses,
-  heading,
-  journeyPrefix,
-  mapLinkLabel,
-}: {
-  events: InvitationContent["events"];
-  mapAddresses: Record<MapKey, string>;
-  heading: string;
-  journeyPrefix: string;
-  mapLinkLabel: string;
-}) {
-  const ceremonyCount = `${events.length} ${events.length === 1 ? "ceremony" : "ceremonies"}`;
+const numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const inWords = (value: number) => numberWords[value] ?? String(value);
+const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+function EventsSection({ content }: { content: InvitationContent }) {
+  const { events, days, venues, copy } = content;
+  const count = (value: number, one: string, many: string) =>
+    `${inWords(value)} ${value === 1 ? one : many}`;
+  const subheading = capitalise(
+    `${count(events.length, "ceremony", "ceremonies")} across ${count(days.length, "day", "days")}`,
+  );
 
   return (
     <section className="events" id="events">
       <EventDecorations />
-      <div className="head rv">
-        <h2>{heading}</h2>
-        <p>{journeyPrefix} {ceremonyCount}</p>
+      <div className="head rv" data-dwell>
+        <span className="eyebrow">{copy.eventsEyebrow}</span>
+        <h2>{copy.eventsHeading}</h2>
+        <p>{subheading}</p>
         <Flourish />
       </div>
-      <div>
-        {events.map((event, index) => (
-          <EventCard
-            key={event.id}
-            event={event}
-            index={index}
-            mapAddresses={mapAddresses}
-            mapLinkLabel={mapLinkLabel}
-          />
-        ))}
+      <div className="journey">
+        {days.map((day) => {
+          const dayEvents = events.filter((event) => event.day === day.id);
+          if (dayEvents.length === 0) return null;
+          return (
+            <div className="day" key={day.id}>
+              <div className="day-mark rv" data-dwell>
+                <span>{day.label}</span>
+                <b>
+                  <OrdinalDate text={day.dateText} />
+                </b>
+              </div>
+              {dayEvents.map((event) => {
+                const index = events.indexOf(event);
+                return (
+                  <EventCard
+                    key={event.id}
+                    event={event}
+                    index={index}
+                    dateText={day.shortDateText}
+                    venue={venues[event.venue]}
+                    mapLinkLabel={copy.mapLinkLabel}
+                  />
+                );
+              })}
+            </div>
+          );
+        })}
       </div>
+      <Thread long />
     </section>
   );
 }
@@ -191,6 +251,7 @@ function PhotoGallery({
   photos,
   couple,
   reducedMotion,
+  eyebrow,
   heading,
   subheading,
   photoAlt,
@@ -198,6 +259,7 @@ function PhotoGallery({
   photos: string[];
   couple: CoupleNames;
   reducedMotion: boolean;
+  eyebrow: string;
   heading: string;
   subheading: string;
   photoAlt: string;
@@ -255,12 +317,13 @@ function PhotoGallery({
 
   return (
     <section className="gallery" id="gallery">
-      <div className="head rv">
+      <div className="head rv" data-dwell>
+        <span className="eyebrow">{eyebrow}</span>
         <h2>{heading}</h2>
         <p>{subheading}</p>
         <Flourish />
       </div>
-      <div className="album rv">
+      <div className="album rv" data-dwell>
         <div className="frame">
           <span className="fin t" aria-hidden="true" />
           <span className="fin b" aria-hidden="true" />
@@ -324,6 +387,7 @@ function PhotoGallery({
           </div>
         </>
       )}
+      <Thread long />
       {lightboxOpen && (
         <div
           id="lightbox"
@@ -350,6 +414,9 @@ function PhotoGallery({
   );
 }
 
+/** Plaque centres along the garland, as fractions of its width. */
+const plaqueCentres = [20.8, 41.6, 62.4, 83.2];
+
 function Countdown({
   dateTime,
   labels,
@@ -364,25 +431,16 @@ function Countdown({
   }));
 
   return (
-    <div className="swag rv" id="cd">
-      <svg viewBox="0 0 360 46" fill="none" aria-hidden="true">
-        <path d="M8 10Q52 44 96 14Q138 44 180 10Q222 44 264 14Q308 44 352 10" stroke="#b8914a" strokeWidth="1.6" />
-        <path d="M8 10Q52 54 96 14Q138 54 180 10Q222 54 264 14Q308 54 352 10" stroke="#f3e2b4" strokeWidth="3.4" strokeDasharray=".1 7" strokeLinecap="round" />
-        <g fill="#b8914a">
-          <circle cx="8" cy="10" r="5" />
-          <circle cx="352" cy="10" r="5" />
-          <path d="m180 2 7 8-7 8-7-8zM96 8l5 6-5 6-5-6zM264 8l5 6-5 6-5-6z" />
-        </g>
-      </svg>
-      <div className="cells">
-        {values.map(({ value, label }) => (
-          <div className="cell" key={label}>
-            <CountdownCellDecoration />
-            <b>{String(value).padStart(2, "0")}</b>
-            <span>{label}</span>
-          </div>
-        ))}
-      </div>
+    <div className="swag rv" id="cd" data-dwell role="timer" aria-label={values.map((entry) => `${entry.value} ${entry.label}`).join(", ")}>
+      <CountdownGarland />
+      {values.map(({ value, label }, index) => (
+        <div className="cell" key={label} style={{ left: `${plaqueCentres[index]}%` }}>
+          <CountdownPlaque />
+          {/* Keyed by value so each change replays the tick animation. */}
+          <b key={value}>{String(value).padStart(2, "0")}</b>
+          <span>{label}</span>
+        </div>
+      ))}
     </div>
   );
 }
@@ -449,14 +507,19 @@ function ClosingSection({
   reducedMotion: boolean;
 }) {
   const { couple, wedding, hosts } = content;
+  const venue = content.venues[wedding.venue];
 
   return (
     <section className="closing">
-      <LanternField count={reducedMotion ? 0 : 8} />
-      <h2 className="rv">
+      <LanternField count={reducedMotion ? 0 : 10} minSize={26} maxSize={52} />
+      <span className="eyebrow rv">{content.copy.countdownEyebrow}</span>
+      <h2 className="rv" data-dwell>
         {content.copy.countdownHeading}
         <span>{content.copy.countdownAccent}</span>
       </h2>
+      <div className="rv">
+        <JewelRule />
+      </div>
       <Countdown dateTime={wedding.dateTime} labels={content.copy.countdownLabels} />
       <div className="closing-flourish rv">
         <Flourish />
@@ -470,16 +533,18 @@ function ClosingSection({
         reducedMotion={reducedMotion}
         label={content.copy.wishLanternLabel}
       />
-      <p className="signoff rv">
+      <p className="signoff rv" data-dwell>
         {content.copy.signoffOpening}
         <br />
-        {couple.firstName} &amp; {couple.secondName}
+        <span className="sname">
+          {couple.firstName} <span className="amp">&amp;</span> {couple.secondName}
+        </span>
         <i>{content.copy.familySignoff}</i>
       </p>
       <p className="cdate rv">
         {wedding.dateText}
         <br />
-        {wedding.closingVenueText}
+        {venue.name}
       </p>
       <p className="host rv">
         <b>{content.copy.hostHeading}</b>
@@ -513,23 +578,19 @@ export function InvitationSections({
       <HeroSection
         couple={couple}
         dateText={content.wedding.dateText}
+        calendarLink={calendarUrl(content)}
         revealed={heroRevealed}
         hazeOff={hazeOff}
         copy={content.copy}
         reducedMotion={reducedMotion}
       />
       <InvitationCard content={content} />
-      <EventsSection
-        events={content.events}
-        mapAddresses={content.mapAddresses}
-        heading={content.copy.eventsHeading}
-        journeyPrefix={content.copy.eventsJourneyPrefix}
-        mapLinkLabel={content.copy.mapLinkLabel}
-      />
+      <EventsSection content={content} />
       <PhotoGallery
         photos={content.galleryPhotos}
         couple={couple}
         reducedMotion={reducedMotion}
+        eyebrow={content.copy.galleryEyebrow}
         heading={content.copy.galleryHeading}
         subheading={content.copy.gallerySubheading}
         photoAlt={content.copy.photoAlt}
