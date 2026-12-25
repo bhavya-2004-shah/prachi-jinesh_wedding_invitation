@@ -1,16 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { InvitationContent } from "../data/invitation";
 import { useCountdown } from "../hooks/useCountdown";
 import { EventCard } from "./EventCard";
 import { OrdinalDate } from "./OrdinalDate";
 import {
-  CountdownGarland,
-  CountdownPlaque,
   JewelRule,
 } from "./Frames";
 import {
   Flourish,
-  Jhoomar,
   LanternField,
   LanternIcon,
   PinIcon,
@@ -87,7 +84,7 @@ export function HeroSection({
       </h1>
       <div className={`rule ${revealClass}`} style={{ "--rd": ".6s" } as CustomProperties} />
       <p className={`date ${revealClass}`} style={{ "--rd": ".7s" } as CustomProperties}>
-        <span className="gold-text">{dateText}</span>
+        {dateText}
       </p>
       <a
         className={`glass ${revealClass}`}
@@ -145,7 +142,8 @@ function InvitationCard({
           </div>
           <div className="t">{wedding.time}</div>
           <div className="v">
-            {venue.name}, {venue.address}
+            <b>{venue.name}</b>
+            {venue.address}
           </div>
           <a className="map-link" href={venue.mapUrl} target="_blank" rel="noopener noreferrer">
             <PinIcon />
@@ -156,39 +154,6 @@ function InvitationCard({
       <Thread long />
     </section>
   );
-}
-
-function EventDecorations() {
-  const chandeliers = useMemo(
-    () =>
-      Array.from({ length: 9 }, (_, index) => {
-        const side = index % 2 === 0;
-        return {
-          key: index,
-          top: `${5 + index * 10.5}%`,
-          // Hug the screen edge so the lamps never sit on a card's scroll rod.
-          [side ? "right" : "left"]: `${randomBetween(-1, 1)}%`,
-          width: `${randomBetween(18, 24)}px`,
-        };
-      }),
-    [],
-  );
-
-  return (
-    <>
-      {chandeliers.map((style) => (
-        <span className="decor" key={style.key} style={style as CustomProperties}>
-          <Jhoomar />
-        </span>
-      ))}
-      <img className="decor pic" src="/assets/decor_peacock.png" alt="" style={{ top: "24.5%", left: "1.5%" }} />
-      <img className="decor pic" src="/assets/decor_peacock.png" alt="" style={{ top: "59%", right: "1.5%", transform: "scaleX(-1)" }} />
-    </>
-  );
-}
-
-function randomBetween(min: number, max: number) {
-  return min + Math.random() * (max - min);
 }
 
 const numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
@@ -205,7 +170,6 @@ function EventsSection({ content }: { content: InvitationContent }) {
 
   return (
     <section className="events" id="events">
-      <EventDecorations />
       <div className="head rv" data-dwell>
         <span className="eyebrow">{copy.eventsEyebrow}</span>
         <h2>{copy.eventsHeading}</h2>
@@ -414,7 +378,7 @@ function PhotoGallery({
 }
 
 /** Plaque centres along the garland, as fractions of its width. */
-const plaqueCentres = [20.8, 41.6, 62.4, 83.2];
+const plaqueCentres = [16.43, 38.97, 61.03, 83.57];
 
 function Countdown({
   dateTime,
@@ -431,10 +395,9 @@ function Countdown({
 
   return (
     <div className="swag rv" id="cd" data-dwell role="timer" aria-label={values.map((entry) => `${entry.value} ${entry.label}`).join(", ")}>
-      <CountdownGarland />
+      <img className="cd-art" src="/assets/countdown.webp" alt="" />
       {values.map(({ value, label }, index) => (
         <div className="cell" key={label} style={{ left: `${plaqueCentres[index]}%` }}>
-          <CountdownPlaque />
           {/* Keyed by value so each change replays the tick animation. */}
           <b key={value}>{String(value).padStart(2, "0")}</b>
           <span>{label}</span>

@@ -236,23 +236,6 @@ export function FloralCorner() {
   );
 }
 
-export function Jhoomar() {
-  return (
-    <svg viewBox="0 0 40 70" fill="none" stroke="#c9a24b" strokeWidth="1.1" aria-hidden="true">
-      <path d="M20 0v10M8 22c0-7 5-12 12-12s12 5 12 12z" fill="#f6dfd6" />
-      <path d="M5 22h30l-3 8H8z" fill="#f4c9c9" />
-      <path d="M9 30v10M15 30v16M20 30v22M25 30v16M31 30v10" />
-      <g fill="#e7a9b4" stroke="none">
-        <circle cx="9" cy="42" r="2" />
-        <circle cx="15" cy="48" r="2" />
-        <circle cx="20" cy="55" r="2.6" />
-        <circle cx="25" cy="48" r="2" />
-        <circle cx="31" cy="42" r="2" />
-      </g>
-    </svg>
-  );
-}
-
 export function EventIcon({ type }: { type: EventImageKey }) {
   const sharedProps = {
     fill: "none",

@@ -612,32 +612,69 @@ export function NestBranch() {
 /* ---- seated Ganesha line art and the lotus emblem ------------------- */
 
 export function SeatedGanesh() {
+  const id = useSvgId();
   return (
-    <svg className="ganesh" viewBox="0 0 60 68" fill="none" stroke="#c39364" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="ganesh" viewBox="5 -1 65 76" fill="none" stroke={`url(#${id}s)`} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <defs>
+        {/* userSpaceOnUse keeps the colour on perfectly straight strokes too */}
+        <linearGradient id={`${id}s`} gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="62" y2="74">
+          <stop offset="0" stopColor="#cf7350" />
+          <stop offset=".45" stopColor="#bd8440" />
+          <stop offset="1" stopColor="#c9783f" />
+        </linearGradient>
+      </defs>
       {/* crown */}
-      <path d="M30 2 33.6 8.4 37.6 11.6 34.6 15H25.4L22.4 11.6 26.4 8.4Z" />
-      <path d="M27 12.2Q30 10.4 33 12.2" strokeWidth="1" />
+      <g stroke="#cc6f52">
+        <path d="M28 15.4C28.2 13.6 29.4 12.8 30.6 12.2 30.4 9.6 32.4 8.2 34.2 7.4 34.2 5.6 35.6 5 36.4 4.4 36.4 2.6 37 1.2 38 .4 39 1.2 39.6 2.6 39.6 4.4 40.4 5 41.8 5.6 41.8 7.4 43.6 8.2 45.6 9.6 45.4 12.2 46.6 12.8 47.8 13.6 48 15.4" />
+        <path d="M28 15.4Q38 13.4 48 15.4" />
+        <path d="M34.4 14.2C34.4 8.6 41.6 8.6 41.6 14.2" strokeWidth="1" />
+        <path d="M36 6.2H40M31.4 12.4 33.4 10.2M44.6 12.4 42.6 10.2" strokeWidth=".9" />
+        <g fill="#cc6f52" stroke="none">
+          <circle cx="38" cy="2.8" r="1" />
+          <circle cx="38" cy="11.8" r="1.1" />
+          <circle cx="32" cy="13.2" r=".8" />
+          <circle cx="44" cy="13.2" r=".8" />
+        </g>
+      </g>
       {/* ears */}
-      <path d="M23.5 17C16 12.5 8.6 13.6 7.8 20.4 7 27.6 13.4 32.2 21.2 30.6" />
-      <path d="M36.5 17C44 12.5 51.4 13.6 52.2 20.4 53 27.6 46.6 32.2 38.8 30.6" />
-      {/* face and trunk */}
-      <path d="M23.4 16.4C21.6 23.4 23 29.6 27 33" />
-      <path d="M36.6 16.4C38.6 22.6 37.8 27.6 35 31" />
-      <path d="M30 18.4C30.6 25 32.6 30.6 35.6 34.6 38.2 38 38 42.4 34.8 43.4 32.4 44.2 31 42 32.6 40.2" />
-      <path d="M26.2 22.6Q27.4 21.6 28.6 22.6M31.6 22.6Q32.8 21.6 34 22.6" strokeWidth="1.1" />
-      <path d="M30 15.6V18" strokeWidth="1.1" />
-      <path d="M26.6 30.4 24.6 33.6" strokeWidth="1.1" />
-      {/* arms */}
-      <path d="M21.6 34C16.4 35.6 14 39.8 15.4 44.2" />
-      <path d="M15.4 44.2C13.6 44.6 12.6 43.2 13.4 41.8" strokeWidth="1.1" />
-      <path d="M38.8 34.4C43.8 36 46.2 40 44.8 44.4" />
-      <path d="M44.8 44.4C46.6 44.8 47.6 43.4 46.8 42" strokeWidth="1.1" />
-      {/* belly */}
-      <path d="M24.4 34.6C20 39.6 21.4 48 30 49 38.6 48 40.4 40.6 36.6 35.6" />
+      <path d="M27.6 18C23.6 14.6 18.8 14.2 14.4 15.6 17.6 19.6 15.2 25.4 17.6 29 19 31.2 21 32.8 23.2 34.4" />
+      <path d="M27.2 21C24 18.2 21 17 17.4 17.2" strokeWidth=".9" />
+      <path d="M48.4 18C52.4 14.6 57.2 14.2 61.4 15.6 58.4 19.6 60.4 25.4 58.2 29 56.8 31.2 54.8 32.8 52.6 34.4" />
+      <path d="M48.8 21C52 18.2 55 17 58.6 17.2" strokeWidth=".9" />
+      {/* face */}
+      <path d="M28 15.6C27.2 18.4 27.4 20.6 28 23 28.8 25.6 29.4 27.4 29.4 30.4M48 15.6C48.8 18.4 48.4 21 47.8 23.4 46.8 27.6 48.6 32.4 52.6 34.8" />
+      <path d="M36.4 19.2Q38 17.8 39.6 19.2 39.4 21.4 38 22.6 36.6 21.4 36.4 19.2Z" strokeWidth=".9" />
+      <path d="M29.6 24.4Q31.6 22.2 33.4 24.6M42.8 24.6Q44.6 22.2 46.6 24.4" strokeWidth="1" />
+      <g fill="#bd7440" stroke="none">
+        <circle cx="38" cy="20.2" r=".8" />
+        <circle cx="31.6" cy="24.8" r=".95" />
+        <circle cx="44.6" cy="24.8" r=".95" />
+      </g>
+      {/* trunk, curling to the right, with tusks */}
+      <path d="M31.8 29.6C32.8 33 33.2 36.6 35 39.6 38.4 45.4 44.6 46 49 44 51.4 43 53 43.6 53.4 44.2" />
+      <path d="M42.6 30C41.6 33 41.2 36 42.4 38.4 44.2 41.6 48.2 39.8 51 40.8 54.4 42.2 55 47.6 52.6 51" />
+      <path d="M29.6 30.4 29 35.4Q31.4 35.8 32.4 33.4M45.2 28.4 44.4 35Q46.8 34.8 46.6 32" strokeWidth="1" />
+      <path d="M36.6 29.4H39.4M36.8 32.4H39.6M37.4 35.4H40M38.6 38.2H40.6" strokeWidth=".8" />
+      {/* shoulders and arms */}
+      <path d="M28.4 32.2C24.6 35 20.6 35.4 18.8 39.6 18.2 42.8 16.6 45.2 14.2 47" />
+      <path d="M21.6 40V48.8M24.6 38.8C23 42.6 23.2 46.4 24.6 50" strokeWidth="1" />
+      <path d="M52.6 34.8C56.6 36.4 58.8 39.4 59.8 43" />
+      <path d="M53.6 44.2 57 50" strokeWidth="1" />
+      {/* lotus bud in one hand, laddu in the other */}
+      <path d="M15.8 32.8C11.6 36.4 9.4 42.6 13.8 47M15.8 32.8C17.4 34.4 18.4 36 19 38" />
+      <path d="M15.6 36.4C13.8 39 13.4 41.8 14.4 44.4" strokeWidth=".8" />
+      <path d="M56.6 45.8C57.6 41.2 65.4 41 65.4 46.2 65.4 48.2 64.4 49.6 63.4 50.6" />
+      <circle cx="61" cy="47.4" r="2.7" strokeWidth="1" />
+      {/* belly and sacred thread */}
+      <path d="M24.6 50C27.4 59.4 43.4 61 51 54.4" />
+      <path d="M30.4 40C30 47.6 34.6 54.4 42 54.6 45.6 54.6 48.8 54 51.6 52.4" strokeWidth="1" />
+      <path d="M37.2 56.4H39.2" />
       {/* crossed legs */}
-      <path d="M30 51C22 46.8 9.6 47.6 7.8 54.6 6.6 60.6 16 62.4 26.4 58.6 33 56.2 38.6 55.6 44.6 57.4" />
-      <path d="M30 51C38 46.8 50.4 47.6 52.2 54.6 53.4 60.6 44 62.4 33.6 58.6 27 56.2 21.4 55.6 15.4 57.4" />
-      <path d="M17 63.6H43" strokeWidth="1" opacity=".7" />
+      <g strokeWidth="1.7">
+        <path d="M42 72.6 28.8 56.6C24.6 51.4 18 47.8 12.6 49.6 6.8 51.8 6 59.4 10.2 64 13.8 67.8 19 69.4 24 69.4H35.6" />
+        <path d="M38 61.4C46.8 60.4 50.4 52.2 59.6 51.6 66 51.4 68.6 57.2 67 62.4 65 68.4 58.6 70.6 52.6 70.6 49 70.6 46 70 42.8 69.4" />
+      </g>
+      <path d="M38 61.4 40.4 66.6M28.2 70.8C28.8 72.8 29.8 73.4 31 73.4H41" />
     </svg>
   );
 }
