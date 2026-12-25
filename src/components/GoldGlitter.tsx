@@ -83,7 +83,7 @@ export function GoldGlitter({ active }: { active: boolean }) {
         const colors = ["#e7c25a", "#c9a24b", "#fff0b8", "#f6d98a"];
         particles.push({
           x: width / 2 + randomBetween(-70, 70),
-          y: height / 2 - randomBetween(10, 40),
+          y: height * 0.57 - randomBetween(10, 40),
           velocityX: Math.cos(angle) * velocity,
           velocityY: Math.sin(angle) * velocity,
           size: randomBetween(0.8, 2.6),

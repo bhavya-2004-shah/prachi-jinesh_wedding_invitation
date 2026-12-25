@@ -39,46 +39,6 @@ export function GoldGradient({ id, vertical = false }: { id: string; vertical?: 
   );
 }
 
-/** A spray of magenta bougainvillea for the hero's corners. */
-export function Bougainvillea({ className, flip = false }: { className: string; flip?: boolean }) {
-  const id = useSvgId();
-  const flowers = [
-    [30, 26, 1], [52, 18, 0.8], [44, 44, 0.9], [70, 36, 1.05], [22, 52, 0.75], [88, 22, 0.8],
-    [64, 60, 0.85], [96, 50, 0.95], [112, 34, 0.7], [40, 70, 0.7], [118, 64, 0.8], [84, 78, 0.7],
-  ];
-  return (
-    <svg
-      className={`bougainvillea ${className}`}
-      viewBox="0 0 140 100"
-      aria-hidden="true"
-      style={flip ? { transform: "scaleX(-1)" } : undefined}
-    >
-      <defs>
-        <radialGradient id={`${id}b`} cx=".5" cy=".85" r=".9">
-          <stop offset="0" stopColor="#f6a6cf" />
-          <stop offset=".55" stopColor="#d94a95" />
-          <stop offset="1" stopColor="#a82a6e" />
-        </radialGradient>
-      </defs>
-      <path d="M0 10C30 20 60 30 90 48s40 30 50 40M20 0c10 20 20 40 24 70M60 30c20 0 40-6 60-20" fill="none" stroke="#7c5a3a" strokeWidth="1.4" strokeLinecap="round" />
-      <g fill="#6f8f4e">
-        <ellipse cx="14" cy="16" rx="8" ry="3.6" transform="rotate(30 14 16)" />
-        <ellipse cx="100" cy="70" rx="8" ry="3.6" transform="rotate(40 100 70)" />
-        <ellipse cx="58" cy="76" rx="7" ry="3.2" transform="rotate(80 58 76)" />
-        <ellipse cx="126" cy="20" rx="7" ry="3.2" transform="rotate(-20 126 20)" />
-      </g>
-      {flowers.map(([x, y, s]) => (
-        <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${s})`}>
-          {[0, 120, 240].map((angle) => (
-            <path key={angle} d="M0 0C-7-3-8-12 0-15 8-12 7-3 0 0z" fill={`url(#${id}b)`} transform={`rotate(${angle})`} />
-          ))}
-          <circle r="1.6" fill="#fff4dc" />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 /* ------------------------------------------------------------------------
  * Countdown: a gold-and-pearl garland with four enamel plaques hanging
  * from it. Plaque centres sit at 20.8 / 41.6 / 62.4 / 83.2 % of the width.

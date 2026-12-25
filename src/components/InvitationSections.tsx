@@ -4,7 +4,6 @@ import { useCountdown } from "../hooks/useCountdown";
 import { EventCard } from "./EventCard";
 import { OrdinalDate } from "./OrdinalDate";
 import {
-  Bougainvillea,
   CountdownGarland,
   CountdownPlaque,
   JewelRule,
@@ -75,8 +74,8 @@ export function HeroSection({
   return (
     <section className="hero" id="hero">
       <LanternField count={reducedMotion ? 0 : 11} />
-      <Bougainvillea className="tl" />
-      <Bougainvillea className="mr" flip />
+      <img className="bougainvillea tl" src="/assets/flowers_tl.webp" alt="" />
+      <img className="bougainvillea mr" src="/assets/flowers_side.webp" alt="" />
       <span className={`invocation ${revealClass}`}>{copy.invocation}</span>
       <p className={`kicker ${revealClass}`} style={{ "--rd": ".2s" } as CustomProperties}>
         {copy.heroKicker}
@@ -117,7 +116,7 @@ function InvitationCard({
     <section className="invite">
       <div className="invite-palace" aria-hidden="true" />
       <img className="invite-peacock" src="/assets/decor_peacock.png" alt="" />
-      <div className="card rv" data-dwell>
+      <div className="card rv" data-reveal="early" data-dwell>
         <MughalArch />
         <NestBranch />
         {/* chains all start 153px above the apex, as in the reference */}
